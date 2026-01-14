@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Developer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Intro Layer (Black Screen initially visible behind the curtain) -->
+    <div id="intro-layer"></div>
+
+    <!-- Main Content Container (The Beige Curtain that mimics the site body) -->
+    <!-- We wrap everything in a 'site-content' div to animate it sliding down -->
+    <div id="site-content">
+
+        <!-- Navbar -->
+        <nav>
+            <div class="logo">PORTFOLIO</div>
+            <div class="nav-links">
+                <a href="#about">ABOUTPAGE</a>
+                <!-- User requested ABOUT PAGE specifically? Or just ABOUT? Keeping standard for now but checking typo -->
+                <a href="#about">ABOUT</a>
+                <a href="#services">SERVICES</a>
+                <a href="#work">WORK</a>
+                <a href="#contact">CONTACT</a>
+            </div>
+            <div class="time-location">LA <span id="current-time"></span></div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <!-- Background "O" Letters (Falling Elements) -->
+            <div class="hero-bg-text" id="letters-container">
+                <!-- Data attributes for random physics/delays -->
+                <span class="letter falling-letter" data-delay="0.5">O</span>
+                <span class="letter falling-letter" data-delay="0.7">G</span>
+                <span class="letter falling-letter" data-delay="0.6">A</span>
+                <span class="letter falling-letter" data-delay="0.8">K</span>
+                <span class="letter falling-letter" data-delay="0.9">I</span>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="hero-content">
+                <div class="empty-col"></div> <!-- Spacer for layout -->
+
+                <div class="hero-text-wrapper">
+                    <p class="eyebrow reveal-text">(WE ARE)</p>
+                    <h1 class="headline reveal-text">
+                        The creative-first <br>
+                        <em>studio</em> for digital <br>
+                        excellence.
+                    </h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spacer for scrolling effect -->
+        <section
+            style="height: 100vh; background-color: #f2edeb; display: flex; align-items: center; justify-content: center;">
+            <p>Scroll to see effects...</p>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
