@@ -13,8 +13,15 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
         rel="stylesheet">
 
+    <!-- Three.js r128 (last version with UMD addons in examples/js/) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+
     <!-- GSAP CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -30,10 +37,8 @@
 
         <!-- Navbar -->
         <nav>
-            <div class="logo">PORTFOLIO</div>
+            <div class="logo">RAGU</div>
             <div class="nav-links">
-                <a href="#about">ABOUTPAGE</a>
-                <!-- User requested ABOUT PAGE specifically? Or just ABOUT? Keeping standard for now but checking typo -->
                 <a href="#about">ABOUT</a>
                 <a href="#services">SERVICES</a>
                 <a href="#work">WORK</a>
@@ -47,33 +52,211 @@
             <!-- Background "O" Letters (Falling Elements) -->
             <div class="hero-bg-text" id="letters-container">
                 <!-- Data attributes for random physics/delays -->
-                <span class="letter falling-letter" data-delay="0.5">O</span>
-                <span class="letter falling-letter" data-delay="0.7">G</span>
-                <span class="letter falling-letter" data-delay="0.6">A</span>
-                <span class="letter falling-letter" data-delay="0.8">K</span>
-                <span class="letter falling-letter" data-delay="0.9">I</span>
+                <span class="letter falling-letter letter-r" data-delay="0.5">R</span>
+                <span class="letter falling-letter letter-a" data-delay="0.7">A</span>
+                <span class="letter falling-letter letter-g" data-delay="0.6">G</span>
+                <span class="letter falling-letter letter-u" data-delay="0.8">U</span>
             </div>
 
             <!-- Main Content Grid -->
             <div class="hero-content">
-                <div class="empty-col"></div> <!-- Spacer for layout -->
-
+                <!-- Wrapper maintained for GSAP targeting or inner layout if needed, but styling moved to parent grid -->
                 <div class="hero-text-wrapper">
-                    <p class="eyebrow reveal-text">(WE ARE)</p>
+                    <p class="eyebrow reveal-text">(I AM)</p>
                     <h1 class="headline reveal-text">
-                        The creative-first <br>
-                        <em>studio</em> for digital <br>
-                        excellence.
+                        A creative-first <br>
+                        <em>developer</em> crafting <br>
+                        digital excellence.
                     </h1>
                 </div>
             </div>
         </section>
 
         <!-- Spacer for scrolling effect -->
-        <section
-            style="height: 100vh; background-color: #f2edeb; display: flex; align-items: center; justify-content: center;">
-            <p>Scroll to see effects...</p>
+        <!-- REPLACED WITH REAL SECTIONS -->
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="about-section">
+            <div class="about-container">
+                <div class="about-text-col">
+                    <p class="about-main-text">
+                        Social is the world your brand lives in, where content, commerce, and influence intersect. At
+                        OGAKI, we build social-first ecosystems powered by the creators, experts, and tastemakers who
+                        shape beauty - helping prestige beauty brands grow without compromising what makes them
+                        distinct.
+                    </p>
+                    <a href="#about-us-page" class="about-link">ABOUT ME &rarr;</a>
+                </div>
+                <div class="about-image-col">
+                    <div class="face-canvas-wrapper">
+                        <canvas id="face-canvas" class="face-canvas"></canvas>
+                        <div id="face-loader">
+                            <span class="loader-dot"></span>
+                            <span class="loader-dot"></span>
+                            <span class="loader-dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
+        <!-- TECH STACK SECTION -->
+        <section id="tech-stack" class="tech-stack-section">
+            <h2 class="tech-stack-title">TECH STACKS KNOWN</h2>
+            <div class="tech-grid">
+                <!-- React -->
+                <div class="tech-card">
+                    <div class="tech-icon-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                            alt="React">
+                    </div>
+                    <h3 class="tech-name">React</h3>
+                    <p class="tech-desc">Building dynamic, interactive, and high-performance user interfaces.</p>
+                </div>
+                <!-- Laravel -->
+                <div class="tech-card">
+                    <div class="tech-icon-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-plain.svg"
+                            alt="Laravel">
+                    </div>
+                    <h3 class="tech-name">Laravel</h3>
+                    <p class="tech-desc">Robust PHP framework for scalable and secure backends.</p>
+                </div>
+                <!-- JS -->
+                <div class="tech-card">
+                    <div class="tech-icon-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-plain.svg"
+                            alt="JavaScript">
+                    </div>
+                    <h3 class="tech-name">JavaScript</h3>
+                    <p class="tech-desc">The core language powering modern web interactivity.</p>
+                </div>
+                <!-- Node -->
+                <div class="tech-card">
+                    <div class="tech-icon-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain.svg"
+                            alt="Node.js">
+                    </div>
+                    <h3 class="tech-name">Node.js</h3>
+                    <p class="tech-desc">Scalable server-side runtime for high-throughput applications.</p>
+                </div>
+                <!-- Express -->
+                <div class="tech-card">
+                    <div class="tech-icon-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
+                            alt="Express">
+                    </div>
+                    <h3 class="tech-name">Express</h3>
+                    <p class="tech-desc">Minimalist web framework for fast API development.</p>
+                </div>
+                <!-- MySQL -->
+                <div class="tech-card">
+                    <div class="tech-icon-wrapper">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                            alt="MySQL">
+                    </div>
+                    <h3 class="tech-name">MySQL</h3>
+                    <p class="tech-desc">Reliable relational database for structured data management.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAPTOP SHOWCASE SECTION -->
+        <section id="laptop-showcase" class="laptop-showcase-section">
+            <div class="laptop-sticky">
+                <canvas id="laptop-canvas"></canvas>
+                <div id="laptop-loader">
+                    <span class="loader-dot"></span>
+                    <span class="loader-dot"></span>
+                    <span class="loader-dot"></span>
+                </div>
+                <div class="laptop-panels">
+                    <div class="laptop-panel" id="lp-1">
+                        <p class="eyebrow">(SELECTED WORK)</p>
+                        <h2 class="laptop-headline">Building digital<br><em>products</em> that matter.</h2>
+                    </div>
+                    <div class="laptop-panel" id="lp-2">
+                        <p class="eyebrow">(PROJECT 01)</p>
+                        <h2 class="laptop-headline">The Skool<br><em>Store</em></h2>
+                        <p class="panel-desc">School essentials e-commerce platform — React, Laravel, MySQL</p>
+                        <a href="https://theskoolstore.com" target="_blank" rel="noopener" class="panel-visit-link">Visit Site &rarr;</a>
+                    </div>
+                    <div class="laptop-panel" id="lp-3">
+                        <p class="eyebrow">(PROJECT 02)</p>
+                        <h2 class="laptop-headline">Tommy<br><em>Trinder</em></h2>
+                        <p class="panel-desc">Market-leading window quoting SaaS — Node.js, React, PostgreSQL</p>
+                        <a href="https://tommytrinder.com" target="_blank" rel="noopener" class="panel-visit-link">Visit Site &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERTISE SECTION -->
+        <section id="expertise" class="content-section expertise-section">
+            <div class="grid-layout">
+                <div class="col-left">
+                    <span class="section-label">(EXPERTISE)</span>
+                </div>
+                <div class="col-right">
+                    <ul class="expertise-list">
+                        <li>Frontend Architecture</li>
+                        <li>Creative Development</li>
+                        <li>WebGL / Three.js</li>
+                        <li>React & Next.js</li>
+                        <li>UI/UX Design</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK SECTION -->
+        <section id="work" class="content-section work-section">
+            <div class="grid-layout">
+                <div class="col-left">
+                    <span class="section-label">(SELECTED WORK)</span>
+                </div>
+                <div class="col-right">
+                    <!-- Project 1 -->
+                    <a href="https://theskoolstore.com" target="_blank" rel="noopener" class="project-item project-link-item">
+                        <div class="project-item-inner">
+                            <div>
+                                <h3 class="project-title">The Skool Store</h3>
+                                <p class="project-meta">E-Commerce Platform • 2024</p>
+                            </div>
+                            <span class="project-arrow">&nearr;</span>
+                        </div>
+                    </a>
+                    <!-- Project 2 -->
+                    <a href="https://tommytrinder.com" target="_blank" rel="noopener" class="project-item project-link-item">
+                        <div class="project-item-inner">
+                            <div>
+                                <h3 class="project-title">Tommy Trinder</h3>
+                                <p class="project-meta">SaaS Quoting Platform • 2024</p>
+                            </div>
+                            <span class="project-arrow">&nearr;</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <footer id="contact" class="footer-section">
+            <div class="footer-content">
+                <p class="eyebrow">(CONTACT)</p>
+                <h2 class="contact-headline">
+                    <a href="mailto:hello@ragu.dev" class="contact-link">Let's create <br><em>something</em>
+                        meaningful.</a>
+                </h2>
+                <div class="footer-meta">
+                    <span>© 2026 RAGU</span>
+                    <div class="socials">
+                        <a href="#">Github</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
 
     </div>
 
