@@ -243,28 +243,93 @@ nav {
     position: relative;
     width: 100%;
     max-width: 500px;
+    aspect-ratio: 1 / 1;
+    border-radius: 4px;
+    overflow: hidden;
 }
 
-.face-canvas {
+/* Photo — default visible */
+.about-profile-photo {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.65s ease;
+    pointer-events: none;
+}
+.about-profile-photo.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 3D Canvas — hidden until toggled */
+.face-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     display: block;
     border-radius: 4px;
     outline: none;
+    opacity: 0;
+    transition: opacity 0.65s ease;
 }
-
-.face-canvas:active {
-    cursor: grabbing;
+.face-canvas.active {
+    opacity: 1;
 }
 
 #face-loader {
     position: absolute;
     inset: 0;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     gap: 6px;
     pointer-events: none;
+    z-index: 5;
+}
+#face-loader.visible {
+    display: flex;
+}
+
+/* Toggle pill button */
+.model-toggle {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 999px;
+    padding: 0.5rem 1.3rem;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    z-index: 10;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.model-toggle:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.toggle-icon {
+    font-size: 0.9rem;
 }
 
 /* ─── Tech Stack Section ─────────────────────────── */

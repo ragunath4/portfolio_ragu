@@ -167,8 +167,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // NO Mouse Parallax (Strict Rule)
 
-    // --- 3D Face Model in About ---
-    initFaceScene();
+    // --- About: photo default, lazy-load 3D on toggle ---
+    setupAboutToggle();
 
     // --- 3D Laptop Showcase ---
     initLaptopScene();
@@ -394,8 +394,43 @@ function initLaptopScene() {
     });
 }
 
+// ── About toggle: photo ↔ 3D model ──────────────────────────
+function setupAboutToggle() {
+    const toggle  = document.getElementById('model-toggle');
+    const photo   = document.getElementById('about-photo');
+    const canvas  = document.getElementById('face-canvas');
+    const loader  = document.getElementById('face-loader');
+    if (!toggle) return;
+
+    let showing3D       = false;
+    let modelInitialized = false;
+
+    toggle.addEventListener('click', () => {
+        showing3D = !showing3D;
+
+        if (showing3D) {
+            // Hide photo, show 3D canvas
+            photo.classList.remove('active');
+            canvas.classList.add('active');
+            toggle.innerHTML = '<span class="toggle-icon">◉</span> VIEW PHOTO';
+
+            // Lazy-init the 3D scene on first click only
+            if (!modelInitialized) {
+                modelInitialized = true;
+                loader.classList.add('visible');
+                initFaceScene(() => loader.classList.remove('visible'));
+            }
+        } else {
+            // Show photo, hide canvas
+            canvas.classList.remove('active');
+            photo.classList.add('active');
+            toggle.innerHTML = '<span class="toggle-icon">◈</span> VIEW IN 3D';
+        }
+    });
+}
+
 // ── 3D Face Model — About Section ───────────────────────────
-function initFaceScene() {
+function initFaceScene(onLoaded) {
     const canvas = document.getElementById('face-canvas');
     if (!canvas || typeof THREE === 'undefined') return;
 
@@ -481,7 +516,8 @@ function initFaceScene() {
         scene.add(faceModel);
 
         const loaderEl = document.getElementById('face-loader');
-        if (loaderEl) loaderEl.style.display = 'none';
+        if (loaderEl) loaderEl.classList.remove('visible');
+        if (typeof onLoaded === 'function') onLoaded();
 
     }, undefined, (err) => { console.error('face-model load error:', err); });
 
